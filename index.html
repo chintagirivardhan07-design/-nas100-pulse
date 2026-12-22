@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<link rel="manifest" href="manifest.webmanifest">
+<title>NAS100 Pulse</title>
+<style>
+:root{--bg:#080e19;--panel:#101a2a;--panel2:#142238;--line:#263750;--txt:#edf4ff;--muted:#9aabc2;--cyan:#5bd6e8;--green:#42d392;--red:#ff727e;--amber:#f4c56a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding:0 0 88px}
+header{padding:24px 18px 18px;background:linear-gradient(140deg,#10223b,#0a1322 70%);border-bottom:1px solid var(--line)}
+.brand{font-size:12px;letter-spacing:2px;color:var(--cyan);font-weight:800}.headrow{display:flex;justify-content:space-between;align-items:center;margin-top:8px}h1{font-size:27px;margin:0;letter-spacing:-.8px}.date{font-size:12px;color:var(--muted);margin-top:5px}
+.pill{font-size:11px;border:1px solid #3b536d;border-radius:20px;padding:6px 9px;color:#c5d7ee}
+main{padding:16px;max-width:760px;margin:auto}.section{margin:18px 0}.section h2{font-size:14px;color:#c5d7ee;text-transform:uppercase;letter-spacing:1px;margin:0 0 10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:10px}
+.hero{background:linear-gradient(135deg,#142d45,#101a2a);border-color:#31506c}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.muted{color:var(--muted)}.small{font-size:12px}.big{font-size:23px;font-weight:800;letter-spacing:-.5px}
+.status{font-weight:800;font-size:12px;border-radius:8px;padding:6px 9px;background:#26364a;color:#d8e8fb}
+.status.green{color:var(--green);background:#15382f}.status.red{color:var(--red);background:#3c202b}.status.amber{color:var(--amber);background:#3c3220}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px}.metric b{display:block;font-size:19px;margin-top:5px}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#0d1726;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.tabs button{border:0;background:none;color:var(--muted);font-size:11px;padding:5px 8px}.tabs button.active{color:var(--cyan);font-weight:800}
+button.action{border:1px solid #35506e;background:#17283e;color:var(--txt);border-radius:10px;padding:10px 12px;font-weight:700}
+.feeditem{border-bottom:1px solid var(--line);padding:12px 0}.feeditem:last-child{border:0}.tag{font-size:10px;color:var(--cyan);font-weight:800;letter-spacing:.8px}
+.notice{border-left:3px solid var(--amber);padding:10px 12px;background:#2a261d;border-radius:8px;color:#f3dfb6;font-size:12px;line-height:1.5}
+a{color:var(--cyan);text-decoration:none}.hide{display:none}.source{font-size:11px;color:var(--muted);margin-top:6px}
+input,select{background:#0b1524;border:1px solid var(--line);color:var(--txt);padding:11px;border-radius:9px;width:100%;margin:6px 0 12px}
+label{font-size:12px;color:var(--muted)}.full{width:100%}
+</style>
+</head>
+<body>
+<header><div class="brand">MARKET INTELLIGENCE</div><div class="headrow"><h1>NAS100 Pulse</h1><span class="pill">PERSONAL DESK</span></div><div class="date" id="today">Loading date…</div></header>
+<main>
+<section id="dashboard">
+ <div class="section">
+  <h2>Today's market read</h2>
+  <div class="card hero">
+   <div class="row"><span class="muted small">NAS100 BIAS</span><span class="status amber">WAITING FOR LIVE DATA</span></div>
+   <div class="big" style="margin:12px 0 5px">No verified bias yet</div>
+   <div class="muted small">This app will not invent a bullish or bearish call. Connect a live news/data source before using the sentiment panel.</div>
+  </div>
+ </div>
+ <div class="section">
+  <h2>What to monitor</h2>
+  <div class="grid">
+   <div class="metric"><span class="muted small">US rates / Fed</span><b>—</b><span class="small muted">Powell, FOMC, yields</span></div>
+   <div class="metric"><span class="muted small">Economic data</span><b>—</b><span class="small muted">CPI, PCE, NFP, GDP</span></div>
+   <div class="metric"><span class="muted small">Technology</span><b>—</b><span class="small muted">AI, chips, Big Tech</span></div>
+   <div class="metric"><span class="muted small">Risk events</span><b>—</b><span class="small muted">Tariffs, China, regulation</span></div>
+  </div>
+ </div>
+ <div class="section"><h2>Trading rule</h2><div class="card"><b>News is context, not an entry signal.</b><p class="muted small">Check the source and timestamp. Then wait for price confirmation on your chart. A headline can be bullish in theory while NAS100 still sells off.</p></div></div>
+ <div class="notice">Prototype status: live news, calendar values, AI analysis and push alerts are not connected yet. Do not trade from placeholder panels.</div>
+</section>
+<section id="news" class="hide">
+ <div class="section"><h2>News watchlist</h2><div class="card">
+  <div class="feeditem"><div class="tag">FED & MACRO</div><b>Federal Reserve</b><div class="source">Rates, FOMC statements, speeches, Treasury yields</div></div>
+  <div class="feeditem"><div class="tag">ECONOMY</div><b>US economic releases</b><div class="source">CPI, Core PCE, NFP, unemployment, GDP, ISM</div></div>
+  <div class="feeditem"><div class="tag">SEMICONDUCTORS</div><b>NVDA · AMD · AVGO · INTC · QCOM</b><div class="source">Earnings, guidance, export controls, supply chain</div></div>
+  <div class="feeditem"><div class="tag">BIG TECH & AI</div><b>MSFT · GOOGL · META · AAPL · AMZN · TSLA</b><div class="source">AI launches, capex, regulation, earnings</div></div>
+  <div class="feeditem"><div class="tag">GEOPOLITICS</div><b>US–China · tariffs · sanctions</b><div class="source">Trade restrictions and unexpected disruptions</div></div>
+ </div></div>
+ <p class="muted small">These are tracking categories, not current headlines. Live article ingestion is the next integration step.</p>
+</section>
+<section id="calendar" class="hide">
+ <div class="section"><h2>US economic calendar</h2><div class="card"><div class="big">IST timezone</div><p class="muted small">Calendar events will show release time, previous, forecast, actual and surprise. No event values are shown until a verified calendar source is connected.</p></div></div>
+ <div class="card"><b>High-impact events to track</b><p class="muted small">CPI · Core PCE · Nonfarm Payrolls · FOMC rate decision · Powell press conference · GDP · ISM PMI · Retail Sales · Jobless Claims</p></div>
+</section>
+<section id="settings" class="hide">
+ <div class="section"><h2>App setup</h2><div class="card">
+  <label>Preferred market</label><select id="market"><option>NAS100 CFD</option><option>NQ futures</option><option>MNQ futures</option></select>
+  <label>Daily briefing time (IST)</label><select id="brief"><option>6:30 PM</option><option>7:00 PM</option><option>8:00 PM</option><option>Before US open</option></select>
+  <label>Watchlist / notes</label><input id="notes" placeholder="e.g. NVDA, MSFT, CPI, FOMC">
+  <button class="action full" onclick="saveSettings()">Save preferences</button><p id="saved" class="small muted"></p>
+ </div>
+ <div class="card"><b>Data integrity</b><p class="muted small">Only verified sources with timestamps should influence the daily bias. Rumours must be labelled separately from confirmed announcements.</p></div>
+ </div>
+</section>
+</main>
+<nav class="tabs">
+<button class="active" onclick="show('dashboard',this)">⌂<br>Home</button>
+<button onclick="show('news',this)">◉<br>News</button>
+<button onclick="show('calendar',this)">▦<br>Calendar</button>
+<button onclick="show('settings',this)">⚙<br>Settings</button>
+</nav>
+<script>
+document.getElementById('today').textContent=new Intl.DateTimeFormat('en-IN',{dateStyle:'full',timeZone:'Asia/Kolkata'}).format(new Date())+' · India time';
+function show(id,btn){['dashboard','news','calendar','settings'].forEach(x=>document.getElementById(x).classList.toggle('hide',x!==id));document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));btn.classList.add('active')}
+function saveSettings(){localStorage.setItem('nas100-market',document.getElementById('market').value);localStorage.setItem('nas100-brief',document.getElementById('brief').value);localStorage.setItem('nas100-notes',document.getElementById('notes').value);document.getElementById('saved').textContent='Saved on this phone.'}
+['market','brief','notes'].forEach((id,i)=>{let v=localStorage.getItem(['nas100-market','nas100-brief','nas100-notes'][i]);if(v)document.getElementById(id).value=v});
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
+</script>
+</body></html>
